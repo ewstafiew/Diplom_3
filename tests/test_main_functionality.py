@@ -21,8 +21,8 @@ class TestMainFunctionality:
         main_page.wait_main_page_loaded()
 
     @allure.title('Переход в ленту заказов из конструктора')
-    def test_open_order_feed(self, main_page):
-        feed_page = FeedPage(main_page.driver)
+    def test_open_order_feed(self, driver, main_page):
+        feed_page = FeedPage(driver)
 
         main_page.click_order_feed()
 

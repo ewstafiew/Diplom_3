@@ -18,6 +18,13 @@ class BasePage:
         return WebDriverWait(self.driver, timeout).until(
             EC.presence_of_element_located(locator))
 
+    def find_elements(self, locator):
+        return self.driver.find_elements(*locator)
+
+    def is_element_active(self, locator):
+        element = self.wait_element_visible(locator)
+        return self.driver.switch_to.active_element == element
+
     def wait_element_visible(self, locator, timeout=20):
         return WebDriverWait(self.driver, timeout).until(
             EC.visibility_of_element_located(locator))

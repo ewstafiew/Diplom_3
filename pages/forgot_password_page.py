@@ -23,9 +23,7 @@ class ForgotPasswordPage(BasePage):
         self.click_element(ForgotPasswordPageLocators.SHOW_PASSWORD_BUTTON)
 
     def is_password_field_active(self):
-        password_input = self.wait_element_visible(
-            ForgotPasswordPageLocators.NEW_PASSWORD_INPUT)
-        return self.driver.switch_to.active_element == password_input
+        return self.is_element_active(ForgotPasswordPageLocators.NEW_PASSWORD_INPUT)
 
     def get_password_input_type(self):
         return self.get_attribute(ForgotPasswordPageLocators.NEW_PASSWORD_INPUT, 'type')

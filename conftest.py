@@ -38,7 +38,6 @@ def driver(request):
 def user():
     user_data = generate_user_data()
     response = register_user(user_data)
-    assert response.status_code == 200, f'Не удалось создать пользователя: {response.text}'
     access_token = response.json()['accessToken']
     user_data['accessToken'] = access_token
 

@@ -41,7 +41,7 @@ class FeedPage(HeaderPage):
         return self.wait_for_condition(
             lambda _: any(
                 formatted_number in element.text
-                for element in self.driver.find_elements(*FeedPageLocators.FIRST_ORDER)
+                for element in self.find_elements(FeedPageLocators.FIRST_ORDER)
             ),
             timeout=45,
         )
@@ -51,8 +51,8 @@ class FeedPage(HeaderPage):
         return self.wait_for_condition(
             lambda _: any(
                 element.text == formatted_number
-                for element in self.driver.find_elements(
-                    *FeedPageLocators.IN_PROGRESS_ORDERS)
+                for element in self.find_elements(
+                    FeedPageLocators.IN_PROGRESS_ORDERS)
             ),
             timeout=45,
         )

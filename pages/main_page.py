@@ -25,7 +25,7 @@ class MainPage(HeaderPage):
         self.wait_element_invisible(MainPageLocators.INGREDIENT_MODAL)
 
     def is_ingredient_modal_closed(self):
-        modals = self.driver.find_elements(*MainPageLocators.INGREDIENT_MODAL)
+        modals = self.find_elements(MainPageLocators.INGREDIENT_MODAL)
         return all(not modal.is_displayed() for modal in modals)
 
     def get_first_ingredient_counter(self):
